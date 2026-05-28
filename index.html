@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" id="html-root">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,7 +43,50 @@
             padding: 0 20px;
         }
 
+        /* Language switcher */
+        .lang-switcher {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 1000;
+            display: flex;
+            gap: 6px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 6px 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-btn {
+            padding: 6px 14px;
+            border-radius: 14px;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .lang-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: var(--border-light);
+        }
+
+        /* Affichage conditionnel des sections */
+        [data-lang] { display: none; }
+        [data-lang="fr"].active { display: block; }
+        [data-lang="en"].active { display: block; }
+
         /* Header */
+
         .header {
             background: linear-gradient(135deg, var(--primary-color) 0%, #FF8A6B 100%);
             color: white;
@@ -365,6 +408,13 @@
     </style>
 </head>
 <body>
+
+    <!-- Sélecteur de langue -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLang('fr')" id="btn-fr">🇫🇷 FR</button>
+        <button class="lang-btn" onclick="setLang('en')" id="btn-en">🇬🇧 EN</button>
+    </div>
+    <div data-lang="fr" class="active">
     <!-- Header -->
     <header class="header">
         <div class="container">
@@ -374,7 +424,7 @@
                     Politique de confidentialité
                 </h1>
                 <p class="header-subtitle">ZEKAYA - Protection de vos données personnelles</p>
-                <div class="last-updated">Dernière mise à jour : 21 avril 2026</div>
+                <div class="last-updated">Dernière mise à jour : mai 2026</div>
             </div>
         </div>
     </header>
@@ -505,8 +555,9 @@
                 <h3>Sous-traitants et partenaires</h3>
                 <div class="card">
                     <ul>
-                        <li><strong>Firebase (Google)</strong> : Hébergement, authentification, base de données</li>
-                        <li><strong>Google Cloud Vision API</strong> : Analyse OCR des tickets</li>
+                        <li><strong>Firebase (Google)</strong> : Hébergement, authentification, base de données, analytics anonymisés</li>
+                        <li><strong>Google Cloud Vision API</strong> : Analyse OCR des tickets (lecture du texte sur les images)</li>
+                        <li><strong>OpenAI</strong> : Structuration intelligente des données extraites des tickets (organisation des produits, prix, catégories)</li>
                         <li><strong>RevenueCat</strong> : Gestion des abonnements</li>
                     </ul>
                 </div>
@@ -595,7 +646,7 @@
             </section>
 
             <!-- Section 8 -->
-            <section class="section">
+            <section class="section" id="delete">
                 <div class="section-header">
                     <div class="section-number">8</div>
                     <h2 class="section-title">Vos droits RGPD</h2>
@@ -638,8 +689,8 @@
                     <h2 class="section-title">Âge minimum et consentement parental</h2>
                 </div>
                 <div class="card">
-                    <p>L'utilisation de ZEKAYA est réservée aux personnes de <strong>16 ans et plus</strong>.</p>
-                    <p>Pour les utilisateurs de 13 à 15 ans : consentement parental obligatoire à zekaya.app@gmail.com.</p>
+                    <p>L'utilisation de ZEKAYA est réservée aux personnes de <strong>13 ans et plus</strong>.</p>
+                    <p>Pour les utilisateurs de 13 à 15 ans : le consentement d'un parent ou tuteur légal est obligatoire. Contactez-nous à zekaya.app@gmail.com pour toute question.</p>
                 </div>
             </section>
 
@@ -698,7 +749,7 @@
         </div>
     </main>
 
-    <!-- Footer -->
+    <!-- Footer FR -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
@@ -707,6 +758,267 @@
             </div>
         </div>
     </footer>
+    </div><!-- end data-lang=fr -->
+
+    <!-- VERSION ANGLAISE -->
+    <div data-lang="en">
+
+    <!-- Header EN -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🛒</span>
+                    ZEKAYA
+                </div>
+                <p class="header-subtitle">Privacy Policy</p>
+                <div class="last-updated">Last updated: May 2026</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="content">
+
+            <!-- Section 1 EN -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">1</div>
+                    <h2 class="section-title">Data Controller</h2>
+                </div>
+                <div class="card">
+                    <table class="data-table">
+                        <tr><th>Entity</th><td>ZEKAYA (independent developer)</td></tr>
+                        <tr><th>Contact</th><td>zekaya.app@gmail.com</td></tr>
+                        <tr><th>GDPR basis</th><td>Legitimate interest, contractual performance, legal obligation</td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section 2 EN -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">2</div>
+                    <h2 class="section-title">Data We Collect</h2>
+                </div>
+                <table class="data-table">
+                    <thead><tr><th>Category</th><th>Data</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td>Account</td><td>Email, username</td><td>Authentication, personalization</td></tr>
+                        <tr><td>Receipts</td><td>Receipt photos, extracted data</td><td>Core app functionality</td></tr>
+                        <tr><td>Subscription</td><td>Plan, payment status</td><td>Access management</td></tr>
+                        <tr><td>Technical</td><td>App version, anonymized errors</td><td>Debugging, improvement</td></tr>
+                        <tr><td>Usage</td><td>Features used (anonymized)</td><td>Analytics</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 3 EN -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">3</div>
+                    <h2 class="section-title">How We Use Your Data</h2>
+                </div>
+                <div class="card">
+                    <ul>
+                        <li>Scan and analyze your grocery receipts</li>
+                        <li>Organize your purchases by category</li>
+                        <li>Generate shopping lists</li>
+                        <li>Manage your subscription</li>
+                        <li>Improve the app based on anonymized usage data</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <p><strong>We never:</strong> sell your data, use it for advertising, or share it without your consent.</p>
+                </div>
+            </section>
+
+            <!-- Section 4 EN -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">4</div>
+                    <h2 class="section-title">Data Sharing</h2>
+                </div>
+                <div class="card">
+                    <ul>
+                        <li><strong>Firebase (Google)</strong>: Hosting, authentication, database, anonymized analytics</li>
+                        <li><strong>Google Cloud Vision API</strong>: OCR receipt analysis (text extraction from images)</li>
+                        <li><strong>OpenAI</strong>: Intelligent structuring of extracted receipt data (organizing products, prices, categories)</li>
+                        <li><strong>RevenueCat</strong>: Subscription management</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 5 EN -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">5</div>
+                    <h2 class="section-title">International Transfers</h2>
+                </div>
+                <div class="card">
+                    <p>Your data may be processed in the <strong>United States</strong> by our partners (Google, RevenueCat) under:</p>
+                    <ul>
+                        <li><strong>EU-US Data Privacy Framework</strong></li>
+                        <li><strong>Standard Contractual Clauses</strong> from the European Commission</li>
+                        <li><strong>Additional security measures</strong> (encryption, access controls)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 6 EN -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">6</div>
+                    <h2 class="section-title">Data Retention</h2>
+                </div>
+                <table class="data-table">
+                    <thead><tr><th>Data Type</th><th>Retention Period</th></tr></thead>
+                    <tbody>
+                        <tr><td>Active account data</td><td>During account lifetime + 30 days</td></tr>
+                        <tr><td>Deleted account data</td><td>Immediate deletion</td></tr>
+                        <tr><td>Technical logs</td><td>Maximum 26 months</td></tr>
+                        <tr><td>Anonymized usage data</td><td>Maximum 36 months</td></tr>
+                        <tr><td>Billing data</td><td>10 years (legal requirement)</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 7 EN -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">7</div>
+                    <h2 class="section-title">Security</h2>
+                </div>
+                <div class="card">
+                    <ul>
+                        <li>Encryption in transit (HTTPS/TLS)</li>
+                        <li>Encryption at rest</li>
+                        <li>Secure authentication</li>
+                        <li>Automated encrypted backups</li>
+                        <li>Strictly limited data access</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 8 EN — ancre #delete -->
+            <section class="section" id="delete">
+                <div class="section-header">
+                    <div class="section-number">8</div>
+                    <h2 class="section-title">Your Rights</h2>
+                </div>
+                <ul class="rights-list">
+                    <li><strong>Right of access</strong>: Obtain a copy of your data</li>
+                    <li><strong>Right to rectification</strong>: Correct inaccurate data</li>
+                    <li><strong>Right to erasure</strong>: Delete your data ("right to be forgotten")</li>
+                    <li><strong>Right to portability</strong>: Receive your data in a structured format</li>
+                    <li><strong>Right to object</strong>: Object to processing</li>
+                    <li><strong>Right to restriction</strong>: Restrict processing</li>
+                </ul>
+                <div class="delete-highlight">
+                    <h4>Built-in Account Deletion</h4>
+                    <p>A <strong>permanent deletion</strong> feature is available directly in the app (Profile &gt; Danger Zone). This action:</p>
+                    <ul>
+                        <li>Immediately deletes all your data</li>
+                        <li>Cancels your subscription</li>
+                        <li>Is <strong>irreversible</strong></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <p>To exercise your rights: <strong>zekaya.app@gmail.com</strong> — Response within 30 days.</p>
+                </div>
+            </section>
+
+            <!-- Section 9 EN -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">9</div>
+                    <h2 class="section-title">Age Requirement</h2>
+                </div>
+                <div class="card">
+                    <p>ZEKAYA is intended for users <strong>13 years and older</strong>.</p>
+                    <p>For users aged 13–15: parental or legal guardian consent is required. Contact us at zekaya.app@gmail.com for any questions.</p>
+                </div>
+            </section>
+
+            <!-- Section 10 EN -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">10</div>
+                    <h2 class="section-title">Policy Updates</h2>
+                </div>
+                <div class="card">
+                    <p>We will notify you by <strong>email</strong> of any significant changes to this policy.</p>
+                    <p>Minor changes will be announced within the app.</p>
+                </div>
+            </section>
+
+            <!-- Section 11 EN -->
+            <section class="section">
+                <div class="section-header">
+                    <div class="section-number">11</div>
+                    <h2 class="section-title">Complaints</h2>
+                </div>
+                <div class="card">
+                    <p>For any question: <strong>zekaya.app@gmail.com</strong></p>
+                    <p>You may also contact the <strong>CNIL</strong> (French Data Protection Authority): www.cnil.fr</p>
+                </div>
+            </section>
+
+            <!-- Section 12 EN — ancre #contact -->
+            <section class="section" id="contact">
+                <div class="section-header">
+                    <div class="section-number">12</div>
+                    <h2 class="section-title">Contact</h2>
+                </div>
+                <div class="contact-card">
+                    <h3>Get in touch</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">📧 contact-client@zekaya.fr</div>
+                        <div class="contact-item">⏰ Response within 72 hours</div>
+                        <div class="contact-item">🌍 French, English</div>
+                    </div>
+                </div>
+            </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer EN -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">🛒 ZEKAYA</div>
+                <p>This policy complies with the General Data Protection Regulation (GDPR).</p>
+            </div>
+        </div>
+    </footer>
+    </div><!-- end data-lang=en -->
+
+    <script>
+        function setLang(lang) {
+            // Mettre à jour les sections visibles
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                el.classList.toggle('active', el.dataset.lang === lang);
+            });
+            // Mettre à jour les boutons
+            document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            // Mettre à jour l'attribut lang du html
+            document.getElementById('html-root').lang = lang;
+            // Sauvegarder le choix
+            localStorage.setItem('zekaya-lang', lang);
+        }
+
+        // Détecter la langue au chargement
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('zekaya-lang');
+            const browser = navigator.language?.startsWith('fr') ? 'fr' : 'en';
+            const lang = saved || browser;
+            setLang(lang);
+        });
+    </script>
 
 </body>
 </html>
